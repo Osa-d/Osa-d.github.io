@@ -1,1 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — BTS SIO SISR</title>
+  <meta name="description" content="Portfolio d'un étudiant BTS SIO option SISR — réseaux, administration, cybersécurité." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Aller en haut">
+        <!-- simple logo -->
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="22" height="22" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M6 12h12M12 6v12" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">
+          <strong>Prénom Nom</strong><small>BTS SIO SISR</small>
+        </span>
+      </a>
 
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#skills">Compétences</a></li>
+          <li><a href="#projects">Projets</a></li>
+          <li><a href="#experience">Expérience</a></li>
+          <li><a href="#certifications">Certifs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Étudiant BTS SIO — SISR</h1>
+          <p class="lead">Administration réseau • Sécurité informatique • Supervision et virtualisation</p>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+            <a href="#contact" class="btn btn-outline">Me contacter</a>
+            <a href="#" class="btn btn-ghost" id="downloadResume">Télécharger CV</a>
+          </div>
+          <ul class="meta-list">
+            <li><strong>Localisation:</strong> France</li>
+            <li><strong>Langues:</strong> FR / EN technique</li>
+          </ul>
+        </div>
+
+        <div class="hero-card" aria-hidden="false">
+          <!-- network SVG / illustration -->
+          <svg class="network-illustration" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="rgba(46, 213, 115,0.15)"/>
+                <stop offset="1" stop-color="rgba(0, 168, 255,0.12)"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="600" height="360" rx="14" fill="url(#g1)"/>
+            <g stroke="rgba(255,255,255,0.85)" stroke-width="1.2" fill="none">
+              <circle cx="120" cy="80" r="6" fill="var(--bg)" stroke="var(--accent)"/>
+              <circle cx="260" cy="180" r="6" fill="var(--bg)" stroke="var(--accent)"/>
+              <circle cx="430" cy="70" r="6" fill="var(--bg)" stroke="var(--accent)"/>
+              <circle cx="480" cy="230" r="6" fill="var(--bg)" stroke="var(--accent)"/>
+              <path d="M120 80 C180 40, 240 60, 260 180" stroke-opacity="0.9"/>
+              <path d="M260 180 C320 260, 420 240, 480 230" stroke-opacity="0.9"/>
+              <path d="M120 80 C240 30, 430 70, 430 70" stroke-opacity="0.9"/>
+            </g>
+          </svg>
+
+          <div class="card-info">
+            <h3>Spécialités</h3>
+            <p>Routage, VLAN, pare-feu (pfSense), virtualisation (Proxmox), scripts d'automatisation, audits de vulnérabilité.</p>
+            <div class="card-tags">
+              <span>Réseau</span><span>Linux</span><span>Cybersécurité</span><span>Automatisation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>À propos</h2>
+      <div class="about-grid">
+        <div>
+          <p>Étudiant en 2ème année de BTS SIO option SISR, passionné par l'architecture réseau et la sécurité des systèmes. Expérience en configuration d'infrastructures, supervision et résolution d'incidents.</p>
+          <ul>
+            <li>Administration de réseaux d'entreprise (VLAN, routage, NAT)</li>
+            <li>Déploiement de VM et conteneurs pour laboratoires</li>
+            <li>Analyse de sécurité et tests d'intrusion (en environnement contrôlé)</li>
+          </ul>
+        </div>
+        <div class="about-stats">
+          <div class="stat">
+            <strong>12+</strong><span>Projets</span>
+          </div>
+          <div class="stat">
+            <strong>500+</strong><span>Heures de labo</span>
+          </div>
+          <div class="stat">
+            <strong>3</strong><span>Certifs techniques</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-dark">
+      <div class="container">
+        <h2>Compétences</h2>
+        <div class="skills-grid">
+          <div class="skill-block">
+            <h3>Réseau & Systèmes</h3>
+            <ul class="skills-list">
+              <li><span>Routage / Switching</span><div class="skill-bar" data-level="85"><span></span></div></li>
+              <li><span>Virtualisation (Proxmox, VMware)</span><div class="skill-bar" data-level="80"><span></span></div></li>
+              <li><span>Linux (Debian, Ubuntu)</span><div class="skill-bar" data-level="90"><span></span></div></li>
+            </ul>
+          </div>
+
+          <div class="skill-block">
+            <h3>Cybersécurité</h3>
+            <ul class="skills-list">
+              <li><span>Pare-feu / IDS (pfSense, Suricata)</span><div class="skill-bar" data-level="75"><span></span></div></li>
+              <li><span>Audit & Pentest (OWASP, Nmap)</span><div class="skill-bar" data-level="70"><span></span></div></li>
+              <li><span>Gestion des vulnérabilités</span><div class="skill-bar" data-level="65"><span></span></div></li>
+            </ul>
+          </div>
+
+          <div class="skill-block">
+            <h3>Outils & Langages</h3>
+            <ul class="skills-list">
+              <li><span>Bash / Python</span><div class="skill-bar" data-level="70"><span></span></div></li>
+              <li><span>Ansible / Terraform (bases)</span><div class="skill-bar" data-level="55"><span></span></div></li>
+              <li><span>Supervision (Zabbix, Nagios)</span><div class="skill-bar" data-level="60"><span></span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Projets</h2>
+        <p class="muted">Sélection de projets sérieux et pédagogiques — axés réseau, infra et sécurité.</p>
+
+        <div class="projects-controls">
+          <button class="filter active" data-filter="all">Tous</button>
+          <button class="filter" data-filter="network">Réseau</button>
+          <button class="filter" data-filter="security">Sécurité</button>
+          <button class="filter" data-filter="infra">Infrastructure</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-tags="network infra">
+            <h3>Laboratoire VLAN & Routage</h3>
+            <p>Conception d'un réseau multi-VLAN, configuration de routeur et firewall pour segmenter le trafic.</p>
+            <div class="project-meta"><span>Technos:</span> Cisco-like, Linux, VLAN</div>
+            <div class="project-cta">
+              <button class="open-project" data-title="Laboratoire VLAN & Routage" data-desc="Topologie multi-VLAN, ACLs et tests de routage.">Détails</button>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="security">
+            <h3>Audit de vulnérabilités (TP)</h3>
+            <p>Scan Nmap, tests de vulnérabilités sur VM isolée, rapport avec recommandations.</p>
+            <div class="project-meta"><span>Technos:</span> Nmap, OpenVAS, Metasploit (en labo)</div>
+            <div class="project-cta">
+              <button class="open-project" data-title="Audit de vulnérabilités" data-desc="Scan, analyse CVE, recommendations et patching.">Détails</button>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="infra">
+            <h3>Déploiement Proxmox</h3>
+            <p>Installation et clustering de Proxmox pour hébergement de services et tests.</p>
+            <div class="project-meta"><span>Technos:</span> Proxmox, Ceph (PoC), LXC</div>
+            <div class="project-cta">
+              <button class="open-project" data-title="Déploiement Proxmox" data-desc="Cluster Proxmox, migration VM et sauvegardes planifiées.">Détails</button>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="security infra">
+            <h3>Pare-feu et IDS (pfSense + Suricata)</h3>
+            <p>Configuration d'un pare-feu open source et détection d'intrusion pour lab.</p>
+            <div class="project-meta"><span>Technos:</span> pfSense, Suricata, Snort</div>
+            <div class="project-cta">
+              <button class="open-project" data-title="pfSense + Suricata" data-desc="Règles IDS, NAT, VPN et tests d'attaque contrôlés.">Détails</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-dark">
+      <div class="container">
+        <h2>Expérience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <time>2025 - 2026</time>
+            <div>
+              <h4>Stage — Administrateur Réseaux (entreprise X)</h4>
+              <p>Mise en place de VLAN, supervision des équipements, participation à la politique de sauvegarde.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <time>2024 - 2025</time>
+            <div>
+              <h4>Projet tutoré — Sécurité SI</h4>
+              <p>Audit interne, rédaction du rapport de sécurité et présentation aux encadrants.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="container">
+        <h2>Certifications & Formations</h2>
+        <ul class="cert-list">
+          <li>Certificat CompTIA IT Fundamentals (exemple)</li>
+          <li>Formation pfSense — mise en oeuvre (TP)</li>
+          <li>Atelier Nmap & Sécurité réseau</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-contact">
+      <div class="container contact-grid">
+        <div>
+          <h2>Contact</h2>
+          <p>Disponible pour stages, alternance et missions courtes. Réponse sous 3-5 jours ouvrés.</p>
+          <ul class="contact-info">
+            <li><strong>Email:</strong> <a href="mailto:prenom.nom@example.com">prenom.nom@example.com</a></li>
+            <li><strong>Téléphone:</strong> 06 00 00 00 00</li>
+            <li><strong>LinkedIn:</strong> <a href="#" aria-label="Profil LinkedIn">linkedin.com/in/monprofil</a></li>
+          </ul>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <label for="name">Nom</label>
+          <input id="name" name="name" type="text" required placeholder="Votre nom">
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="votre.email@exemple.com">
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Décrivez votre demande"></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Envoyer</button>
+            <button type="reset" class="btn btn-outline">Effacer</button>
+          </div>
+          <p class="form-note muted">Ce formulaire simule l'envoi côté client — configurez un backend ou mailto pour la production.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Prénom Nom — BTS SIO SISR. Tous droits réservés.</p>
+      <nav aria-label="Liens footer">
+        <a href="#top">Haut de page</a>
+        <a href="#projects">Projets</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Project modal -->
+  <div id="projectModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close" aria-label="Fermer la fenêtre">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="modalRepo" href="#" target="_blank" rel="noopener">Voir repo / docs</a>
+        <button class="btn btn-outline modal-close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
