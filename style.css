@@ -1,1 +1,140 @@
+// Minimal JS: menu toggle, smooth scroll, skills animation, project filtering & modal, contact form simple validation
 
+document.addEventListener('DOMContentLoaded', () => {
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
+  menuToggle?.addEventListener('click', () => {
+    const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!expanded));
+    if (nav.style.display === 'block') {
+      nav.style.display = '';
+    } else {
+      nav.style.display = 'block';
+      nav.style.position = 'absolute';
+      nav.style.right = '1.6rem';
+      nav.style.top = '64px';
+      nav.style.background = 'rgba(2,6,10,0.85)';
+      nav.style.padding = '0.75rem';
+      nav.style.borderRadius = '8px';
+    }
+  });
+
+  // Smooth scroll for internal links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }
+    });
+  });
+
+  // Skill bars animation on scroll
+  const skillBars = document.querySelectorAll('.skill-bar');
+  const animateSkills = () => {
+    skillBars.forEach(bar => {
+      const level = parseInt(bar.getAttribute('data-level') || '0', 10);
+      const rect = bar.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 80) {
+        const span = bar.querySelector('span');
+        if (span) span.style.width = level + '%';
+      }
+    });
+  };
+  animateSkills();
+  window.addEventListener('scroll', animateSkills, {passive:true});
+
+  // Projects filter
+  const filters = document.querySelectorAll('.filter');
+  const projectsGrid = document.getElementById('projectsGrid');
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      const cards = projectsGrid.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        if (filter === 'all') {
+          card.style.display = '';
+        } else {
+          const tags = (card.getAttribute('data-tags') || '').split(' ');
+          card.style.display = tags.includes(filter) ? '' : 'none';
+        }
+      });
+    });
+  });
+
+  // Project modal
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalRepo = document.getElementById('modalRepo');
+  const openButtons = document.querySelectorAll('.open-project');
+  const closeModal = () => {
+    modal.setAttribute('aria-hidden','true');
+  };
+  openButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const title = btn.getAttribute('data-title');
+      const desc = btn.getAttribute('data-desc');
+      modalTitle.textContent = title || 'Projet';
+      modalDesc.textContent = desc || '';
+      modalRepo.setAttribute('href', '#');
+      modal.setAttribute('aria-hidden','false');
+      modal.focus();
+    });
+  });
+  document.querySelectorAll('.modal-close').forEach(b => b.addEventListener('click', closeModal));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // Contact form validation (client-side simulation)
+  const form = document.getElementById('contactForm');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.querySelector('#name').value.trim();
+    const email = form.querySelector('#email').value.trim();
+    const message = form.querySelector('#message').value.trim();
+    if (!name || !email || !message) {
+      alert('Veuillez remplir tous les champs.');
+      return;
+    }
+    // Basic email regex
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(email)) {
+      alert('Adresse email invalide.');
+      return;
+    }
+    // Simulation: open mailto as fallback (user can replace with actual backend)
+    const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Contact portfolio - ' + name)}&body=${encodeURIComponent(message)}`;
+    window.location.href = mailto;
+  });
+
+  // Resume download placeholder
+  const downloadResume = document.getElementById('downloadResume');
+  if (downloadResume) {
+    downloadResume.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Generate a simple text resume on the fly as download (demo)
+      const content = `Prénom Nom\nBTS SIO - SISR\nEmail: prenom.nom@example.com\nCompétences: Réseau, CyberSécurité, Virtualisation\nProjets: VLAN, pfSense, Proxmox\n(Modifier ce CV avec vos informations réelles)`;
+      const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CV-Prenom-Nom.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+});
